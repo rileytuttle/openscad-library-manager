@@ -1,5 +1,5 @@
-include <ikea_skadis.scad>
-include <rosetta-stone/std.scad>
+include <../vendor/ikea_skadis/ikea_skadis.scad>
+include <std.scad>
 // see https://github.com/franpoli/OpenSCADutil/blob/master/libraries/ikea_skadis_pegboard/accessories/README.org
 
 module rskadis_u_holder(d, retainer, fullfill, thickness)
@@ -11,9 +11,6 @@ module rskadis_u_holder(d, retainer, fullfill, thickness)
     }
 }
 
-module rskadis_plier()
-{
-}
 
 module tslot_seat(h=20, anchor=BOTTOM, orient=UP, spin=0)
 {

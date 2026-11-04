@@ -7,3 +7,6 @@
 [submodule "gridfinity-rebuilt-openscad"]
 	path = gridfinity-rebuilt-openscad
 	url = https://github.com/kennetek/gridfinity-rebuilt-openscad.git
+[submodule "vendor/RJ45KeystoneReceiver"]
+	path = vendor/RJ45KeystoneReceiver
+	url = https://github.com/marcuswu/RJ45KeystoneReceiver.git

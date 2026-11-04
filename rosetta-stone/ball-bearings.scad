@@ -4,8 +4,8 @@
 
 //     You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>. 
 
-include <BOSL2/std.scad>
-include <BOSL2/screws.scad>
+include <../BOSL2/std.scad>
+include <../BOSL2/screws.scad>
 
 module bearing_channel(channel_radius, bearing_diam, spin=0, anchor=CENTER, orient=UP) {
     anchor_list = [
@@ -72,7 +72,7 @@ module sim_bearings(channel_radius, bearing_diam, n_bearings, anchor=CENTER, ori
     }
 }
 
-module bearing(spin=0, anchor=CENTER, orient=UP)
+module bearing(channel_bearing_diam, spin=0, anchor=CENTER, orient=UP)
 {
     attachable(anchor=anchor, spin=spin, orient=orient) {
         diff("remove") {
@@ -130,7 +130,7 @@ module bearing_plate(
             }
             // position("fill-hole")
             translate([20, 0, 0])
-            #fill_plug(
+            fill_plug(
                 fill_plug_screw_name,
                 screw_length,
                 fill_plug_flat_height,
@@ -151,29 +151,3 @@ module bearing_plate(
     }
 }
 
-module example_bearing_plate() {
-    screw_name = "M7-1";
-    plate_size=[30,30,10];
-    bearing_diam = 6;
-    channel_bearing_diam = 6.25;
-    roll_portion = 0.2; // percentage of ball exposed to be rolled on
-    exposed_ball_portion = roll_portion * channel_bearing_diam;
-    channel_radius = 9.75;
-    n_bearings = 10;
-    flat_height = 4;
-    flat_diam = channel_bearing_diam-1;
-    threaded_portion = plate_size[2] - (channel_bearing_diam-exposed_ball_portion)-(flat_height-channel_bearing_diam/2);
-    bearing_plate(
-        plate_size,
-        channel_bearing_diam,
-        exposed_ball_portion,
-        channel_radius,
-        flat_height,
-        screw_name) {
-        position("bearing-center")
-        sim_bearings(channel_radius, bearing_diam, n_bearings);
-        // position("bearing-center")
-        // translate([channel_radius, 0, 0])
-        // fill_plug(screw_name, threaded_portion, flat_height, flat_diam, channel_bearing_diam, channel_radius, anchor=BOTTOM, orient=DOWN);
-    }
-}

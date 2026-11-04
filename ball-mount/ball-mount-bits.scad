@@ -4,9 +4,10 @@
 
 //     You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>. 
 
-include <BOSL2/std.scad>
-include <BOSL2/screws.scad>
-include <BOSL2/rounding.scad>
+include <../BOSL2/std.scad>
+include <../BOSL2/screws.scad>
+include <../BOSL2/rounding.scad>
+include <../rosetta-stone/slots.scad>
 
 // probably should work on adding ribs to it
 module circular_base_with_post(post_d, ball_d, platform_size, neck_size, flare_neck_bottom=0, anchor=CENTER, orient=UP, spin=0) {

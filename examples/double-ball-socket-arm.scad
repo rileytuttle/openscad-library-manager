@@ -4,7 +4,7 @@
 
 //     You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>. 
 
-include <rosetta-stone/ball-mount-bits.scad>
+include <../ball-mount/ball-mount-bits.scad>
 
 // the resolution of the model. use lower resolution for quick compile times while iterating. then increase before generating stl.
 $fn=50;

@@ -1,8 +1,7 @@
-include <BOSL2/std.scad>
+include <../BOSL2/std.scad>
 // include <BOSL2/screws.scad>
-include <rosetta-stone/std.scad>
+include <std.scad>
 
-$fn=50;
 
 module handle(
     handle_mount_spacing=120,
