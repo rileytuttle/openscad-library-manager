@@ -7,6 +7,10 @@
 # non-zero exit, which plain rendering does NOT do -- it warns, writes an empty
 # STL, and exits 0.
 #
+# Only WARNING:/ERROR: lines count as failures. Matching positively matters:
+# BOSL2 reports some problems through echo(), and a multi-line echo's later
+# lines do not carry the ECHO: prefix, so an exclusion filter leaks them.
+#
 # Needs no environment setup: every include is relative to the including file.
 #
 # usage: tools/check.sh [path ...]      (default: everything tracked)
@@ -29,7 +33,7 @@ check_one() {
     local f="$1" rel="${1#"$2"/}" out
     out=$(cd "$(dirname "$f")" && env -u OPENSCADPATH openscad \
             --hardwarnings --export-format=ast -o /dev/null "$(basename "$f")" 2>&1 \
-          | grep -vE '^(ECHO:|Current FPS)')
+          | grep -E '^(WARNING|ERROR):')
     [ -n "$out" ] && printf '%s: %s\n' "$rel" "$(printf '%s' "$out" | head -1)"
     return 0
 }

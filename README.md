@@ -80,7 +80,8 @@ facet count of every model that included it. `tools/lint-include-safe.sh` now en
 ## Checking
 
 ```sh
-tools/check.sh                 # parse every tracked .scad, fail on any warning
+tools/lint-includes.sh         # fast: every include resolves (seconds)
+tools/check.sh                 # thorough: OpenSCAD parses and evaluates every model (minutes)
 tools/check.sh path/to/one.scad
 tools/lint-include-safe.sh     # library files must be safe to include
 ```
@@ -95,8 +96,14 @@ WARNING: Ignoring unknown module 'tube' in file washer.scad, line 9
 exit=0
 ```
 
-It parses with `--hardwarnings --export-format=ast`, which turns that into a non-zero exit without
-rendering — fast enough to run on every commit.
+`check.sh` runs OpenSCAD with `--hardwarnings --export-format=ast`, which turns that warning into
+a non-zero exit. Note that `ast` export still *evaluates* each model, so a repo-wide run takes
+minutes, not seconds — it belongs in CI.
+
+`lint-includes.sh` is the commit-time guard instead: it resolves every include path without
+running OpenSCAD at all, so it finishes in seconds. That is sufficient to catch the failure this
+repo actually keeps hitting — a file moves and the includes pointing at it go stale — because
+there is no search path to fall back on when a relative path is wrong.
 
 ## Updating a library
 
